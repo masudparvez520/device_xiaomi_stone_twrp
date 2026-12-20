@@ -179,7 +179,7 @@ TW_CUSTOM_BATTERY_POS := "790"
 
 # Maintainer
 TW_DEVICE_VERSION := vedraj
-OF_MAINTAINER := Vedraj
+OF_MAINTAINER := Parvez52
 
 # Ofox flags
 TARGET_DEVICE_ALT=moonstone,sunstone,gemstone
