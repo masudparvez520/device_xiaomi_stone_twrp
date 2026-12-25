@@ -1,0 +1,1 @@
+export FOX_USE_NANO_EDITOR=1
