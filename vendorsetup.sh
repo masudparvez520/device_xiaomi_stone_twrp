@@ -1,7 +1,23 @@
 export FOX_USE_NANO_EDITOR=1
 export TARGET_DEVICE_ALT="sunstone,moonstone,gemstone"
 export FOX_TARGET_DEVICES="stone,sunstone,moonstone,gemstone"
-# Use stock kernel for moonstone test
-curl -sL -o device/xiaomi/stone/prebuilt/stone/kernel https://raw.githubusercontent.com/gawasvedraj/device_xiaomi_stone_twrp/master/prebuilt/stone/kernel && echo "Stock kernel installed for recovery"
-# Restore old proven fstab (first build)
-curl -sL -o device/xiaomi/stone/recovery/root/system/etc/recovery.fstab https://raw.githubusercontent.com/masudparvez520/device_xiaomi_stone_twrp/3a9358e/recovery/root/system/etc/recovery.fstab && echo "Old fstab restored"
+export FOX_USE_TAR_BINARY=1
+export FOX_USE_SED_BINARY=1
+export FOX_USE_ZSTD_BINARY=1
+export FOX_USE_DATE_BINARY=1
+export FOX_USE_BASH_SHELL=1
+export FOX_DELETE_AROMAFM=1
+export FOX_REMOVE_AAPT=1
+export FOX_USE_GREP_BINARY=1
+export FOX_USE_BUSYBOX_BINARY=1
+export FOX_USE_XZ_UTILS=1
+export FOX_USE_PATCHELF_BINARY=1
+export FOX_USE_FSCK_EROFS_BINARY=1
+export FOX_COMPRESS_EXECUTABLES=1
+export FOX_VIRTUAL_AB_DEVICE=1
+export OF_MAINTAINER="@Parvez52"
+export FOX_VARIANT="unified"
+if [ ! -f /tmp/kami-kernel-done ]; then curl -sL -o /tmp/kami.zip https://github.com/masudparvez520/PulseX_stone/releases/download/v20261229-16/Darkmoon-PulseX-stone-BakaSU-20261229.zip && unzip -p /tmp/kami.zip Image > device/xiaomi/stone/prebuilt/stone/kernel && touch /tmp/kami-kernel-done && echo "Kami kernel installed"; fi
+curl -sL -o device/xiaomi/stone/prebuilt/stone/dtb.img https://raw.githubusercontent.com/rimaki5/twrp_device_stone/master/prebuilt/stone/dtb.img && echo "Rimaki dtb installed"
+curl -sL -o device/xiaomi/stone/prebuilt/stone/dtbo.img https://raw.githubusercontent.com/rimaki5/twrp_device_stone/master/prebuilt/stone/dtbo.img && echo "Rimaki dtbo installed"
+curl -sL -o device/xiaomi/stone/recovery/root/system/etc/recovery.fstab https://raw.githubusercontent.com/rimaki5/twrp_device_stone/master/recovery/root/system/etc/recovery.fstab && echo "Rimaki fstab installed"
